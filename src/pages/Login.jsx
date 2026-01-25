@@ -1,0 +1,83 @@
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { login } from '../services/auth.service';
+import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service';
+import '../assets/style/Login.css';
+
+export function Login() {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const navigate = useNavigate();
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        
+        if (!username || !password) {
+            showErrorMsg('Please fill in all fields');
+            return;
+        }
+
+        setIsLoading(true);
+        try {
+            const user = await login(username, password);
+            showSuccessMsg(`Welcome back, ${user.username}!`);
+            navigate('/statistics');
+        } catch (error) {
+            showErrorMsg(error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    return (
+        <div className="auth-container">
+            <div className="auth-card">
+                <div className="auth-header">
+                    <img src="/logo-mobile.svg" alt="Sheeply" className="auth-logo" />
+                    <h1>Welcome to Sheeply</h1>
+                    <p>Manage your herd with ease</p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="auth-form">
+                    <div className="form-group">
+                        <label htmlFor="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            placeholder="Enter your username"
+                            disabled={isLoading}
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="Enter your password"
+                            disabled={isLoading}
+                        />
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        className="btn-primary btn-block"
+                        disabled={isLoading}
+                    >
+                        {isLoading ? 'Logging in...' : 'Login'}
+                    </button>
+                </form>
+
+                <div className="auth-footer">
+                    <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
+                    <p className="demo-hint">Demo: username: <strong>demo</strong>, password: <strong>demo123</strong></p>
+                </div>
+            </div>
+        </div>
+    );
+}

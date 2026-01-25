@@ -1,0 +1,29 @@
+<svg width="180" height="50" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sheep body -->
+  <ellipse cx="20" cy="28" rx="12" ry="10" fill="#F5F1E8"/>
+  
+  <!-- Sheep head -->
+  <circle cx="30" cy="20" r="8" fill="#F5F1E8"/>
+  
+  <!-- Sheep legs -->
+  <rect x="15" y="35" width="2.5" height="8" rx="1.25" fill="#8B6F47"/>
+  <rect x="20" y="35" width="2.5" height="8" rx="1.25" fill="#8B6F47"/>
+  <rect x="25" y="35" width="2.5" height="8" rx="1.25" fill="#8B6F47"/>
+  <rect x="30" y="35" width="2.5" height="8" rx="1.25" fill="#8B6F47"/>
+  
+  <!-- Sheep ear -->
+  <ellipse cx="34" cy="16" rx="3" ry="4" fill="#8B6F47"/>
+  
+  <!-- Eye -->
+  <circle cx="32" cy="19" r="1.5" fill="#2D3436"/>
+  
+  <!-- Wool texture (circles) -->
+  <circle cx="16" cy="26" r="2.5" fill="#E8DFD0" opacity="0.6"/>
+  <circle cx="20" cy="24" r="2.5" fill="#E8DFD0" opacity="0.6"/>
+  <circle cx="24" cy="26" r="2.5" fill="#E8DFD0" opacity="0.6"/>
+  <circle cx="18" cy="30" r="2.5" fill="#E8DFD0" opacity="0.6"/>
+  <circle cx="22" cy="30" r="2.5" fill="#E8DFD0" opacity="0.6"/>
+  
+  <!-- "Sheeply" text -->
+  <text x="45" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#52B788">Sheeply</text>
+</svg>

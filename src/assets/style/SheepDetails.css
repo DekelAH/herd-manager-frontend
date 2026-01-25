@@ -1,0 +1,323 @@
+.sheep-details-page {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.btn-back {
+    padding: 0.6rem 1.25rem;
+    background-color: var(--secondary);
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-back:hover {
+    background-color: #e8dfd0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-secondary {
+    padding: 0.6rem 1.25rem;
+    background-color: var(--accent);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #7a5f3d;
+}
+
+.btn-delete {
+    padding: 0.6rem 1.25rem;
+    background-color: var(--error);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+
+.sheep-main-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.sheep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.sheep-header h1 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+.tag-number {
+    margin: 0;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.sheep-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-item .label {
+    font-size: 0.85rem;
+    color: #666;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.info-item .value {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.notes-section {
+    background-color: var(--secondary);
+    padding: 1.5rem;
+    border-radius: 6px;
+}
+
+.notes-section h3 {
+    margin: 0 0 0.75rem 0;
+    color: var(--accent);
+}
+
+.notes-section p {
+    margin: 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.fertility-badge-inline {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-block;
+}
+
+.fertility-badge-inline.bb {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.fertility-badge-inline.b\+ {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.fertility-badge-inline.aa {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.fertility-with-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.litter-info {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+.pregnancy-info-box {
+    background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.pregnancy-info-box h3 {
+    margin: 0 0 1rem 0;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.pregnancy-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.pregnancy-active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.pregnancy-warning {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #fff3cd;
+    border-left: 4px solid var(--warning);
+    border-radius: 4px;
+    color: #856404;
+    font-weight: 600;
+}
+
+.family-section {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.family-section > h2 {
+    margin: 0 0 1.5rem 0;
+    color: var(--text-dark);
+}
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.family-category h3 {
+    margin: 0 0 1rem 0;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.family-members {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.family-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem;
+    background-color: var(--secondary);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s;
+    border-left: 3px solid var(--primary);
+}
+
+.family-card:hover {
+    background-color: #e8dfd0;
+    transform: translateX(4px);
+}
+
+.family-role {
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.family-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.family-tag {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.family-gender {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.no-family {
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    color: #999;
+    font-style: italic;
+    text-align: center;
+}
+
+.loading-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .sheep-details-page {
+        padding: 1rem;
+    }
+    
+    .page-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .action-buttons {
+        width: 100%;
+    }
+    
+    .btn-secondary,
+    .btn-delete {
+        flex: 1;
+    }
+    
+    .sheep-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .sheep-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+}

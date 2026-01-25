@@ -1,0 +1,239 @@
+.matching-page {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.matching-page h1 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.matching-selector {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.matching-selector label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+}
+
+.sheep-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: white;
+    cursor: pointer;
+}
+
+.sheep-select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.selected-sheep-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.selected-sheep-card h3 {
+    margin: 0 0 1rem 0;
+}
+
+.sheep-info {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.sheep-info span {
+    font-size: 0.95rem;
+}
+
+.loading-state {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.matches-section h2 {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.match-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border-left: 5px solid;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.match-card.status-excellent {
+    border-left-color: #27ae60;
+}
+
+.match-card.status-good {
+    border-left-color: var(--primary);
+}
+
+.match-card.status-fair {
+    border-left-color: var(--warning);
+}
+
+.match-card.status-poor {
+    border-left-color: #e67e22;
+}
+
+.match-card.status-forbidden {
+    border-left-color: var(--error);
+    background-color: #fff5f5;
+}
+
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.match-header h4 {
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.match-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-excellent .match-badge {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-good .match-badge {
+    background-color: #cff4e6;
+    color: #0f6848;
+}
+
+.status-fair .match-badge {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-poor .match-badge {
+    background-color: #ffe5cc;
+    color: #8b4513;
+}
+
+.status-forbidden .match-badge {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.match-details {
+    margin-bottom: 1rem;
+}
+
+.match-details p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.match-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.reason-tag {
+    padding: 0.35rem 0.75rem;
+    background-color: var(--secondary);
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.empty-state p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.fertility-inline {
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.fertility-inline.bb {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.fertility-inline.b\+ {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.fertility-inline.aa {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+@media (max-width: 768px) {
+    .matching-page {
+        padding: 1rem;
+    }
+    
+    .sheep-info {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+}
