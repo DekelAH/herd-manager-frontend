@@ -16,6 +16,8 @@
     font-weight: 600;
     color: white;
     text-decoration: none;
+    flex-shrink: 0;
+    direction: ltr;
 }
 
 .logo-icon {

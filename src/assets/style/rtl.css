@@ -9,6 +9,14 @@
     flex-direction: row-reverse;
 }
 
+/* Keep logo in LTR (left side) even in RTL mode */
+[dir="rtl"] .logo {
+    flex-direction: row !important;
+    direction: ltr !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
 [dir="rtl"] .main-nav {
     flex-direction: row-reverse;
 }
