@@ -1,4 +1,5 @@
 import { getSheep, getSheepFamily } from './sheep.service';
+import { t } from '../utils/translations';
 
 // Simulate API delay
 const delay = (ms = 500) => new Promise(resolve => setTimeout(resolve, ms));
@@ -29,11 +30,21 @@ export async function getValidMatches(sheepId) {
     // Get family information
     const family = await getSheepFamily(sheepId);
     
-    // Filter opposite gender and exclude pregnant females
+    // Filter opposite gender, exclude pregnant females, and check minimum breeding age
     const oppositeGender = targetSheep.gender === 'male' ? 'female' : 'male';
-    const potentialMatches = allSheep.filter(s => 
-        s.gender === oppositeGender && !s.isPregnant
-    );
+    const today = new Date();
+    const minAgeMonthsFemale = 16.8; // 1.4 years
+    const minAgeMonthsMale = 19.2; // 1.6 years
+    
+    const potentialMatches = allSheep.filter(s => {
+        if (s.gender !== oppositeGender || s.isPregnant) return false;
+        
+        // Check minimum breeding age
+        const ageInMonths = (today - new Date(s.birthDate)) / (1000 * 60 * 60 * 24 * 30);
+        const minAge = s.gender === 'female' ? minAgeMonthsFemale : minAgeMonthsMale;
+        
+        return ageInMonths >= minAge;
+    });
     
     // Check each potential match
     const matches = potentialMatches.map(sheep => {
@@ -62,47 +73,59 @@ function checkCompatibility(sheep1, sheep2, family, allSheep) {
     let isCompatible = true;
     let score = 100;
     
+    const language = localStorage.getItem('sheeply_language') || 'he';
+    
     // Check if they are parent-child
     if (sheep1.motherId === sheep2.id || sheep1.fatherId === sheep2.id) {
         isCompatible = false;
-        reasons.push('Parent relationship');
+        reasons.push(t('matchingReasons.blockedParentChild', language));
         score = 0;
     }
     
     if (sheep2.motherId === sheep1.id || sheep2.fatherId === sheep1.id) {
         isCompatible = false;
-        reasons.push('Parent relationship');
+        reasons.push(t('matchingReasons.blockedParentChild', language));
         score = 0;
     }
     
     // Check if they are siblings (same mother OR same father)
     if (sheep1.motherId && sheep2.motherId && sheep1.motherId === sheep2.motherId) {
         isCompatible = false;
-        reasons.push('Siblings (same mother)');
+        reasons.push(t('matchingReasons.blockedSiblingsMother', language));
         score = 0;
     }
     
     if (sheep1.fatherId && sheep2.fatherId && sheep1.fatherId === sheep2.fatherId) {
         isCompatible = false;
-        reasons.push('Siblings (same father)');
+        reasons.push(t('matchingReasons.blockedSiblingsFather', language));
         score = 0;
     }
     
-    // Age considerations (not blocking, but affects score)
-    const age1 = new Date() - new Date(sheep1.birthDate);
-    const age2 = new Date() - new Date(sheep2.birthDate);
+    // Age considerations - check minimum breeding age
+    const today = new Date();
+    const age1 = today - new Date(sheep1.birthDate);
+    const age2 = today - new Date(sheep2.birthDate);
     const ageInMonths1 = age1 / (1000 * 60 * 60 * 24 * 30);
     const ageInMonths2 = age2 / (1000 * 60 * 60 * 24 * 30);
     
-    // Prefer sheep older than 12 months
-    if (ageInMonths1 < 12) {
-        score -= 20;
-        reasons.push('Sheep 1 is young (under 1 year)');
+    // Minimum breeding age: females 1.4 years (16.8 months), males 1.6 years (19.2 months)
+    const minAgeMonthsFemale = 16.8;
+    const minAgeMonthsMale = 19.2;
+    
+    const minAge1 = sheep1.gender === 'female' ? minAgeMonthsFemale : minAgeMonthsMale;
+    const minAge2 = sheep2.gender === 'female' ? minAgeMonthsFemale : minAgeMonthsMale;
+    
+    // Block if below minimum breeding age
+    if (ageInMonths1 < minAge1) {
+        isCompatible = false;
+        score = 0;
+        reasons.push(`${sheep1.name} ${t('matchingReasons.warningTooYoung', language)}`);
     }
     
-    if (ageInMonths2 < 12) {
-        score -= 20;
-        reasons.push('Sheep 2 is young (under 1 year)');
+    if (ageInMonths2 < minAge2) {
+        isCompatible = false;
+        score = 0;
+        reasons.push(`${sheep2.name} ${t('matchingReasons.warningTooYoung', language)}`);
     }
     
     // Fertility considerations (BB = best, B+ = good, AA = common)
@@ -116,64 +139,64 @@ function checkCompatibility(sheep1, sheep2, family, allSheep) {
     
     if (fertility1 === 'BB' && fertility2 === 'BB') {
         score += 30; // Increased bonus for highest productivity
-        reasons.push(`Excellent: BB × BB pairing (finest genetics, ${expectedLitterSize} lambs expected)`);
+        reasons.push(`${t('matchingReasons.bestGenetics', language)} ${expectedLitterSize} ${t('matchingReasons.lambsPerPregnancy', language)}`);
     } else if ((fertility1 === 'BB' && fertility2 === 'B+') || (fertility1 === 'B+' && fertility2 === 'BB')) {
         score += 25; // Increased bonus
-        reasons.push(`Very good: BB × B+ pairing (${expectedLitterSize} lambs expected)`);
+        reasons.push(`${t('matchingReasons.veryGoodGenetics', language)} ${expectedLitterSize} ${t('matchingReasons.lambsPerPregnancy', language)}`);
     } else if (fertility1 === 'B+' && fertility2 === 'B+') {
         score += 18; // Increased bonus
-        reasons.push(`Good: B+ × B+ pairing (${expectedLitterSize} lambs expected)`);
+        reasons.push(`${t('matchingReasons.goodGenetics', language)} ${expectedLitterSize} ${t('matchingReasons.lambsPerPregnancy', language)}`);
     } else if ((fertility1 === 'B+' && fertility2 === 'AA') || (fertility1 === 'AA' && fertility2 === 'B+')) {
         score += 8;
-        reasons.push(`Acceptable: B+ × AA pairing (${expectedLitterSize} lambs expected)`);
+        reasons.push(`${t('matchingReasons.okGenetics', language)} ${expectedLitterSize} ${t('matchingReasons.lambsPerPregnancy', language)}`);
     } else if (fertility1 === 'AA' && fertility2 === 'AA') {
         score -= 15;
-        reasons.push(`Avoid: AA × AA pairing (low productivity: ${expectedLitterSize} lambs expected)`);
+        reasons.push(`${t('matchingReasons.warningBasicGenetics', language)} ${expectedLitterSize} ${t('matchingReasons.lambsExpected', language)}`);
     }
     
     // Health considerations
     if (sheep1.healthStatus !== 'healthy') {
         score -= 15;
-        reasons.push(`${sheep1.name} health needs attention`);
+        reasons.push(`${sheep1.name} ${t('matchingReasons.warningHealthAttention', language)}`);
     }
     
     if (sheep2.healthStatus !== 'healthy') {
         score -= 15;
-        reasons.push(`${sheep2.name} health needs attention`);
+        reasons.push(`${sheep2.name} ${t('matchingReasons.warningHealthAttention', language)}`);
     }
     
     // Check if female is pregnant (should be filtered out, but double-check)
     if (sheep2.isPregnant) {
         isCompatible = false;
         score = 0;
-        reasons.push('Female is currently pregnant');
+        reasons.push(t('matchingReasons.blockedPregnant', language));
     }
     
     return {
         isCompatible,
         score: Math.max(0, score),
-        reasons: reasons.length > 0 ? reasons : ['Good match'],
-        recommendation: getRecommendation(score, isCompatible),
+        reasons: reasons.length > 0 ? reasons : [t('matchingReasons.notRelated', language), t('matchingReasons.bothHealthy', language)],
+        recommendation: getRecommendation(score, isCompatible, language),
         fertility1,
         fertility2,
         expectedLitterSize
     };
 }
 
-function getRecommendation(score, isCompatible) {
+function getRecommendation(score, isCompatible, language) {
     if (!isCompatible) {
-        return 'Not Allowed';
+        return t('matchingReasons.doNotBreed', language);
     }
     if (score >= 90) {
-        return 'Excellent Match';
+        return t('matchingReasons.bestChoice', language);
     }
     if (score >= 70) {
-        return 'Good Match';
+        return t('matchingReasons.goodChoice', language);
     }
     if (score >= 50) {
-        return 'Fair Match';
+        return t('matchingReasons.okChoice', language);
     }
-    return 'Poor Match';
+    return t('matchingReasons.notRecommended', language);
 }
 
 // Get breeding statistics
@@ -194,22 +217,25 @@ export async function getBreedingStats() {
         allSheep.some(s => s.motherId === f.id)
     ).length;
     
-    // Count breeding-age sheep (12+ months, healthy)
+    // Count breeding-age sheep (males: 1.6 years/19.2 months, females: 1.4 years/16.8 months, healthy)
     const today = new Date();
+    const minAgeMonthsFemale = 16.8; // 1.4 years
+    const minAgeMonthsMale = 19.2; // 1.6 years
+    
     const breedingAgeMales = males.filter(s => {
         const ageInMonths = (today - new Date(s.birthDate)) / (1000 * 60 * 60 * 24 * 30);
-        return ageInMonths >= 12 && s.healthStatus === 'healthy';
+        return ageInMonths >= minAgeMonthsMale && s.healthStatus === 'healthy';
     }).length;
     
     const breedingAgeFemales = females.filter(s => {
         const ageInMonths = (today - new Date(s.birthDate)) / (1000 * 60 * 60 * 24 * 30);
-        return ageInMonths >= 12 && s.healthStatus === 'healthy' && !s.isPregnant;
+        return ageInMonths >= minAgeMonthsFemale && s.healthStatus === 'healthy' && !s.isPregnant;
     }).length;
     
     // Calculate herd growth potential (based on litter sizes)
     const growthPotential = females.reduce((total, female) => {
         const ageInMonths = (today - new Date(female.birthDate)) / (1000 * 60 * 60 * 24 * 30);
-        if (ageInMonths >= 12 && female.healthStatus === 'healthy' && !female.isPregnant) {
+        if (ageInMonths >= minAgeMonthsFemale && female.healthStatus === 'healthy' && !female.isPregnant) {
             return total + getLitterSize(female.fertility || 'AA');
         }
         return total;

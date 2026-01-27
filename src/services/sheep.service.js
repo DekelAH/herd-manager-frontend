@@ -1,4 +1,5 @@
 import { initializeMockData } from './mockData';
+import { t } from '../utils/translations';
 
 // Initialize data on first load
 initializeMockData();
@@ -45,7 +46,8 @@ export async function getSheepById(id) {
     const sheep = JSON.parse(localStorage.getItem('sheeply_sheep') || '[]');
     const found = sheep.find(s => s.id === id);
     if (!found) {
-        throw new Error('Sheep not found');
+        const language = localStorage.getItem('sheeply_language') || 'he';
+        throw new Error(t('errors.sheepNotFound', language));
     }
     return found;
 }
@@ -57,7 +59,8 @@ export async function addSheep(sheepData) {
     
     // Check for duplicate tag number
     if (sheep.some(s => s.tagNumber === sheepData.tagNumber)) {
-        throw new Error('Tag number already exists');
+        const language = localStorage.getItem('sheeply_language') || 'he';
+        throw new Error(t('errors.tagExists', language));
     }
     
     // Generate new ID
@@ -81,12 +84,14 @@ export async function updateSheep(id, sheepData) {
     
     const index = sheep.findIndex(s => s.id === id);
     if (index === -1) {
-        throw new Error('Sheep not found');
+        const language = localStorage.getItem('sheeply_language') || 'he';
+        throw new Error(t('errors.sheepNotFound', language));
     }
     
     // Check for duplicate tag number (excluding current sheep)
     if (sheep.some(s => s.id !== id && s.tagNumber === sheepData.tagNumber)) {
-        throw new Error('Tag number already exists');
+        const language = localStorage.getItem('sheeply_language') || 'he';
+        throw new Error(t('errors.tagExists', language));
     }
     
     sheep[index] = {
@@ -105,16 +110,18 @@ export async function deleteSheep(id) {
     await delay();
     const sheep = JSON.parse(localStorage.getItem('sheeply_sheep') || '[]');
     
+    const language = localStorage.getItem('sheeply_language') || 'he';
+    
     // Check if this sheep is a parent to any other sheep
     const hasOffspring = sheep.some(s => s.motherId === id || s.fatherId === id);
     if (hasOffspring) {
-        throw new Error('Cannot delete sheep with offspring. Please reassign or delete offspring first.');
+        throw new Error(t('errors.cannotDeleteWithOffspring', language));
     }
     
     const filtered = sheep.filter(s => s.id !== id);
     
     if (filtered.length === sheep.length) {
-        throw new Error('Sheep not found');
+        throw new Error(t('errors.sheepNotFound', language));
     }
     
     localStorage.setItem('sheeply_sheep', JSON.stringify(filtered));

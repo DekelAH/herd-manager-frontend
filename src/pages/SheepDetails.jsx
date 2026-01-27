@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../utils/translations';
 import { getSheepFamily, deleteSheep, calculateAge, calculatePregnancyDuration, calculateDueDate, isOverdue } from '../services/sheep.service';
 import { getLitterSize } from '../services/matching.service';
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service';
 import '../assets/style/SheepDetails.css';
 
 export function SheepDetails() {
+    const { language } = useLanguage();
     const { id } = useParams();
     const navigate = useNavigate();
     const [family, setFamily] = useState(null);
@@ -29,13 +32,13 @@ export function SheepDetails() {
     }
 
     async function handleDelete() {
-        if (!confirm(`Are you sure you want to delete ${family.sheep.name}?`)) {
+        if (!confirm(`${t('sheep.confirmDelete', language)} ${family.sheep.name}?`)) {
             return;
         }
 
         try {
             await deleteSheep(id);
-            showSuccessMsg('Sheep deleted successfully');
+            showSuccessMsg(t('sheep.sheepDeleted', language));
             navigate('/sheep');
         } catch (error) {
             showErrorMsg(error.message);
@@ -45,7 +48,7 @@ export function SheepDetails() {
     if (isLoading) {
         return (
             <div className="loading-state">
-                <p>Loading sheep details...</p>
+                <p>{t('sheep.loadingDetails', language)}</p>
             </div>
         );
     }
@@ -59,10 +62,10 @@ export function SheepDetails() {
     return (
         <div className="sheep-details-page">
             <div className="page-actions">
-                <Link to="/sheep" className="btn-back">← Back to Sheep</Link>
+                <Link to="/sheep" className="btn-back">← {t('sheep.backToSheep', language)}</Link>
                 <div className="action-buttons">
-                    <Link to={`/matching`} className="btn-secondary">Find Match</Link>
-                    <button onClick={handleDelete} className="btn-delete">Delete</button>
+                    <Link to={`/matching`} className="btn-secondary">{t('sheep.findMatch', language)}</Link>
+                    <button onClick={handleDelete} className="btn-delete">{t('common.delete', language)}</button>
                 </div>
             </div>
 
@@ -70,36 +73,38 @@ export function SheepDetails() {
                 <div className="sheep-header">
                     <div>
                         <h1>{sheep.name}</h1>
-                        <p className="tag-number">Tag: {sheep.tagNumber}</p>
+                        <p className="tag-number">{t('sheep.tag', language)}: {sheep.tagNumber}</p>
                     </div>
                     <span className={`health-badge ${sheep.healthStatus.replace(' ', '-')}`}>
-                        {sheep.healthStatus}
+                        {sheep.healthStatus === 'healthy' ? t('form.healthy', language) : 
+                         sheep.healthStatus === 'needs attention' ? t('form.needsAttention', language) :
+                         t('form.sick', language)}
                     </span>
                 </div>
 
                 <div className="sheep-info-grid">
                     <div className="info-item">
-                        <span className="label">Gender</span>
-                        <span className="value">{sheep.gender === 'male' ? '♂ Male' : '♀ Female'}</span>
+                        <span className="label">{t('sheep.gender', language)}</span>
+                        <span className="value">{sheep.gender === 'male' ? `♂ ${t('sheep.male', language)}` : `♀ ${t('sheep.female', language)}`}</span>
                     </div>
                     <div className="info-item">
-                        <span className="label">Age</span>
+                        <span className="label">{t('sheep.age', language)}</span>
                         <span className="value">{calculateAge(sheep.birthDate)}</span>
                     </div>
                     <div className="info-item">
-                        <span className="label">Birth Date</span>
+                        <span className="label">{t('sheep.birthDate', language)}</span>
                         <span className="value">{new Date(sheep.birthDate).toLocaleDateString()}</span>
                     </div>
                     <div className="info-item">
-                        <span className="label">Breed</span>
+                        <span className="label">{t('sheep.breed', language)}</span>
                         <span className="value">{sheep.breed}</span>
                     </div>
                     <div className="info-item">
-                        <span className="label">Weight</span>
+                        <span className="label">{t('sheep.weight', language)}</span>
                         <span className="value">{sheep.weight} kg</span>
                     </div>
                     <div className="info-item">
-                        <span className="label">Fertility</span>
+                        <span className="label">{t('sheep.fertility', language)}</span>
                         <div className="fertility-with-info">
                             {sheep.fertility ? (
                                 <>
@@ -108,12 +113,12 @@ export function SheepDetails() {
                                     </span>
                                     {sheep.gender === 'female' && (
                                         <span className="litter-info">
-                                            avg. {getLitterSize(sheep.fertility)} lambs/pregnancy
+                                            {t('sheep.avgLambs', language)} {getLitterSize(sheep.fertility)} {t('matching.lambsPerPregnancy', language)}
                                         </span>
                                     )}
                                 </>
                             ) : (
-                                <span className="value">Not set</span>
+                                <span className="value">{t('sheep.notSet', language)}</span>
                             )}
                         </div>
                     </div>
@@ -121,28 +126,28 @@ export function SheepDetails() {
 
                 {sheep.gender === 'female' && sheep.isPregnant && (
                     <div className="pregnancy-info-box">
-                        <h3>Pregnancy Information</h3>
+                        <h3>{t('sheep.pregnancyInfo', language)}</h3>
                         <div className="pregnancy-details-grid">
                             <div className="info-item">
-                                <span className="label">Status</span>
-                                <span className="value pregnancy-active">Pregnant</span>
+                                <span className="label">{t('sheep.status', language)}</span>
+                                <span className="value pregnancy-active">{t('sheep.pregnant', language)}</span>
                             </div>
                             <div className="info-item">
-                                <span className="label">Start Date</span>
+                                <span className="label">{t('sheep.startDate', language)}</span>
                                 <span className="value">{new Date(sheep.pregnancyStartDate).toLocaleDateString()}</span>
                             </div>
                             <div className="info-item">
-                                <span className="label">Duration</span>
+                                <span className="label">{t('sheep.duration', language)}</span>
                                 <span className="value">{calculatePregnancyDuration(sheep.pregnancyStartDate).displayText}</span>
                             </div>
                             <div className="info-item">
-                                <span className="label">Expected Due Date</span>
+                                <span className="label">{t('sheep.expectedDueDate', language)}</span>
                                 <span className="value">{calculateDueDate(sheep.pregnancyStartDate).toLocaleDateString()}</span>
                             </div>
                         </div>
                         {isOverdue(sheep.pregnancyStartDate) && (
                             <div className="pregnancy-warning">
-                                Warning: Pregnancy is overdue (expected: 147 days)
+                                {t('sheep.overdue', language)}
                             </div>
                         )}
                     </div>
@@ -150,42 +155,42 @@ export function SheepDetails() {
 
                 {sheep.notes && (
                     <div className="notes-section">
-                        <h3>Notes</h3>
+                        <h3>{t('sheep.notes', language)}</h3>
                         <p>{sheep.notes}</p>
                     </div>
                 )}
             </div>
 
             <div className="family-section">
-                <h2>Family Tree</h2>
+                <h2>{t('sheep.familyTree', language)}</h2>
                 
                 <div className="family-grid">
                     <div className="family-category">
-                        <h3>Parents</h3>
+                        <h3>{t('sheep.parents', language)}</h3>
                         {family.mother || family.father ? (
                             <div className="family-members">
                                 {family.mother && (
                                     <Link to={`/sheep/${family.mother.id}`} className="family-card">
-                                        <span className="family-role">Mother</span>
+                                        <span className="family-role">{t('sheep.mother', language)}</span>
                                         <span className="family-name">{family.mother.name}</span>
                                         <span className="family-tag">{family.mother.tagNumber}</span>
                                     </Link>
                                 )}
                                 {family.father && (
                                     <Link to={`/sheep/${family.father.id}`} className="family-card">
-                                        <span className="family-role">Father</span>
+                                        <span className="family-role">{t('sheep.father', language)}</span>
                                         <span className="family-name">{family.father.name}</span>
                                         <span className="family-tag">{family.father.tagNumber}</span>
                                     </Link>
                                 )}
                             </div>
                         ) : (
-                            <p className="no-family">Parents unknown</p>
+                            <p className="no-family">{t('sheep.parentsUnknown', language)}</p>
                         )}
                     </div>
 
                     <div className="family-category">
-                        <h3>Siblings ({family.siblings.length})</h3>
+                        <h3>{t('sheep.siblings', language)} ({family.siblings.length})</h3>
                         {family.siblings.length > 0 ? (
                             <div className="family-members">
                                 {family.siblings.map(s => (
@@ -197,12 +202,12 @@ export function SheepDetails() {
                                 ))}
                             </div>
                         ) : (
-                            <p className="no-family">No siblings</p>
+                            <p className="no-family">{t('sheep.noSiblings', language)}</p>
                         )}
                     </div>
 
                     <div className="family-category">
-                        <h3>Offspring ({family.offspring.length})</h3>
+                        <h3>{t('sheep.offspring', language)} ({family.offspring.length})</h3>
                         {family.offspring.length > 0 ? (
                             <div className="family-members">
                                 {family.offspring.map(s => (
@@ -214,7 +219,7 @@ export function SheepDetails() {
                                 ))}
                             </div>
                         ) : (
-                            <p className="no-family">No offspring</p>
+                            <p className="no-family">{t('sheep.noOffspring', language)}</p>
                         )}
                     </div>
                 </div>

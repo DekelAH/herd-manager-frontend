@@ -45,7 +45,7 @@
 }
 
 .selected-sheep-card {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    background: var(--primary);
     color: white;
     padding: 1.5rem;
     border-radius: var(--border-radius);
@@ -221,6 +221,75 @@
 .fertility-inline.aa {
     background-color: #fff3cd;
     color: #856404;
+}
+
+.breed-composition {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--secondary);
+}
+
+.breed-composition h5 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.recharts-wrapper {
+    margin: 0 auto;
+}
+
+.recharts-legend-wrapper {
+    margin-top: 0.5rem !important;
+}
+
+/* Remove focus/active borders from Recharts */
+.recharts-surface,
+.recharts-sector,
+.recharts-pie,
+.recharts-wrapper svg {
+    outline: none !important;
+}
+
+.recharts-sector:focus,
+.recharts-pie-sector:focus {
+    outline: none !important;
+}
+
+/* Make chart completely non-interactive */
+.recharts-wrapper {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+.recharts-pie-sector,
+.recharts-sector,
+.recharts-surface {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+.recharts-text {
+    pointer-events: none !important;
+}
+
+.breed-type {
+    text-align: center;
+    margin: 0.5rem 0 0 0;
+    padding: 0.75rem;
+    background-color: var(--secondary);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--accent);
+}
+
+.breed-type strong {
+    color: var(--text-dark);
 }
 
 @media (max-width: 768px) {

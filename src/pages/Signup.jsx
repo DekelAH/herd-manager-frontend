@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../utils/translations';
 import { signup } from '../services/auth.service';
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service';
 import '../assets/style/Login.css';
 
 export function Signup() {
+    const { language } = useLanguage();
     const [formData, setFormData] = useState({
         username: '',
         email: '',
@@ -27,24 +30,24 @@ export function Signup() {
         
         // Validation
         if (!formData.username || !formData.email || !formData.password || !formData.confirmPassword) {
-            showErrorMsg('Please fill in all required fields');
+            showErrorMsg(t('errors.fillAllFields', language));
             return;
         }
 
         if (formData.password !== formData.confirmPassword) {
-            showErrorMsg('Passwords do not match');
+            showErrorMsg(t('auth.passwordsNoMatch', language));
             return;
         }
 
         if (formData.password.length < 6) {
-            showErrorMsg('Password must be at least 6 characters');
+            showErrorMsg(t('auth.passwordTooShort', language));
             return;
         }
 
         setIsLoading(true);
         try {
             const user = await signup(formData);
-            showSuccessMsg(`Welcome to Sheeply, ${user.username}!`);
+            showSuccessMsg(`${t('auth.welcomeToSheeply', language)}, ${user.username}!`);
             navigate('/statistics');
         } catch (error) {
             showErrorMsg(error.message);
@@ -58,72 +61,72 @@ export function Signup() {
             <div className="auth-card">
                 <div className="auth-header">
                     <img src="/logo-mobile.svg" alt="Sheeply" className="auth-logo" />
-                    <h1>Join Sheeply</h1>
-                    <p>Start managing your herd today</p>
+                    <h1>{t('auth.joinSheeply', language)}</h1>
+                    <p>{t('auth.startManaging', language)}</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="auth-form">
                     <div className="form-group">
-                        <label htmlFor="username">Username *</label>
+                        <label htmlFor="username">{t('auth.username', language)} *</label>
                         <input
                             type="text"
                             id="username"
                             name="username"
                             value={formData.username}
                             onChange={handleChange}
-                            placeholder="Choose a username"
+                            placeholder={t('auth.chooseUsername', language)}
                             disabled={isLoading}
                         />
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="email">Email *</label>
+                        <label htmlFor="email">{t('auth.email', language)} *</label>
                         <input
                             type="email"
                             id="email"
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
-                            placeholder="your@email.com"
+                            placeholder={t('auth.enterEmail', language)}
                             disabled={isLoading}
                         />
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="farmName">Farm Name</label>
+                        <label htmlFor="farmName">{t('auth.farmName', language)}</label>
                         <input
                             type="text"
                             id="farmName"
                             name="farmName"
                             value={formData.farmName}
                             onChange={handleChange}
-                            placeholder="Optional: Your farm name"
+                            placeholder={t('auth.farmNamePlaceholder', language)}
                             disabled={isLoading}
                         />
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="password">Password *</label>
+                        <label htmlFor="password">{t('auth.password', language)} *</label>
                         <input
                             type="password"
                             id="password"
                             name="password"
                             value={formData.password}
                             onChange={handleChange}
-                            placeholder="At least 6 characters"
+                            placeholder={t('auth.passwordMinLength', language)}
                             disabled={isLoading}
                         />
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="confirmPassword">Confirm Password *</label>
+                        <label htmlFor="confirmPassword">{t('auth.confirmPassword', language)} *</label>
                         <input
                             type="password"
                             id="confirmPassword"
                             name="confirmPassword"
                             value={formData.confirmPassword}
                             onChange={handleChange}
-                            placeholder="Re-enter your password"
+                            placeholder={t('auth.reenterPassword', language)}
                             disabled={isLoading}
                         />
                     </div>
@@ -133,12 +136,12 @@ export function Signup() {
                         className="btn-primary btn-block"
                         disabled={isLoading}
                     >
-                        {isLoading ? 'Creating account...' : 'Create Account'}
+                        {isLoading ? t('auth.creatingAccount', language) : t('auth.createAccount', language)}
                     </button>
                 </form>
 
                 <div className="auth-footer">
-                    <p>Already have an account? <Link to="/login">Login</Link></p>
+                    <p>{t('auth.haveAccount', language)} <Link to="/login">{t('auth.login', language)}</Link></p>
                 </div>
             </div>
         </div>

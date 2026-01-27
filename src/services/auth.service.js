@@ -1,4 +1,5 @@
 import { initializeMockData } from './mockData';
+import { t } from '../utils/translations';
 
 // Initialize data on first load
 initializeMockData();
@@ -21,7 +22,8 @@ export async function login(username, password) {
         localStorage.setItem('sheeply_currentUser', JSON.stringify(currentUser));
         return currentUser;
     } else {
-        throw new Error('Invalid username or password');
+        const language = localStorage.getItem('sheeply_language') || 'he';
+        throw new Error(t('auth.invalidCredentials', language));
     }
 }
 
@@ -29,15 +31,17 @@ export async function login(username, password) {
 export async function signup(userData) {
     await delay();
     
+    const language = localStorage.getItem('sheeply_language') || 'he';
+    
     // Check if user already exists
     const existingUser = localStorage.getItem('sheeply_user');
     if (existingUser) {
         const existing = JSON.parse(existingUser);
         if (existing.username === userData.username) {
-            throw new Error('Username already exists');
+            throw new Error(t('auth.usernameExists', language));
         }
         if (existing.email === userData.email) {
-            throw new Error('Email already exists');
+            throw new Error(t('auth.emailExists', language));
         }
     }
     

@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../utils/translations';
 import { getSheep, addSheep, updateSheep, deleteSheep, searchSheep, filterSheep, calculateAge } from '../services/sheep.service';
 import { SheepForm } from '../components/SheepForm';
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service';
 import '../assets/style/Sheep.css';
 
 export function Sheep() {
+    const { language } = useLanguage();
     const [sheep, setSheep] = useState([]);
     const [filteredSheep, setFilteredSheep] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -28,7 +31,7 @@ export function Sheep() {
             const data = await getSheep();
             setSheep(data);
         } catch (error) {
-            showErrorMsg('Failed to load sheep');
+            showErrorMsg(t('sheep.failedToLoad', language));
         } finally {
             setIsLoading(false);
         }
@@ -80,10 +83,10 @@ export function Sheep() {
         try {
             if (editingSheep) {
                 await updateSheep(editingSheep.id, sheepData);
-                showSuccessMsg('Sheep updated successfully');
+                showSuccessMsg(t('sheep.sheepUpdated', language));
             } else {
                 await addSheep(sheepData);
-                showSuccessMsg('Sheep added successfully');
+                showSuccessMsg(t('sheep.sheepAdded', language));
             }
             setShowForm(false);
             setEditingSheep(null);
@@ -99,13 +102,13 @@ export function Sheep() {
     }
 
     async function handleDelete(sheep) {
-        if (!confirm(`Are you sure you want to delete ${sheep.name}?`)) {
+        if (!confirm(`${t('sheep.confirmDelete', language)} ${sheep.name}?`)) {
             return;
         }
 
         try {
             await deleteSheep(sheep.id);
-            showSuccessMsg('Sheep deleted successfully');
+            showSuccessMsg(t('sheep.sheepDeleted', language));
             loadSheep();
         } catch (error) {
             showErrorMsg(error.message);
@@ -138,11 +141,11 @@ export function Sheep() {
         <div className="sheep-page">
             <div className="page-header">
                 <div>
-                    <h1>Sheep Management</h1>
-                    <p className="page-subtitle">Manage your herd</p>
+                    <h1>{t('sheep.management', language)}</h1>
+                    <p className="page-subtitle">{t('sheep.manageHerd', language)}</p>
                 </div>
                 <button onClick={handleAddNew} className="btn-add">
-                    + Add Sheep
+                    {t('sheep.addSheep', language)}
                 </button>
             </div>
 
@@ -150,7 +153,7 @@ export function Sheep() {
                 <div className="search-bar">
                     <input
                         type="text"
-                        placeholder="Search by tag or name..."
+                        placeholder={t('sheep.searchByTag', language)}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                     />
@@ -161,67 +164,78 @@ export function Sheep() {
                         className={activeFilter === 'all' ? 'filter-btn active' : 'filter-btn'}
                         onClick={() => setActiveFilter('all')}
                     >
-                        All ({sheep.length})
+                        {t('common.all', language)} ({sheep.length})
                     </button>
                     <button 
                         className={activeFilter === 'male' ? 'filter-btn active' : 'filter-btn'}
                         onClick={() => setActiveFilter('male')}
                     >
-                        Male
+                        ♂ {t('sheep.male', language)} ({sheep.filter(s => s.gender === 'male').length})
                     </button>
                     <button 
                         className={activeFilter === 'female' ? 'filter-btn active' : 'filter-btn'}
                         onClick={() => setActiveFilter('female')}
                     >
-                        Female
+                        ♀ {t('sheep.female', language)} ({sheep.filter(s => s.gender === 'female').length})
                     </button>
                     <button 
                         className={activeFilter === 'pregnant' ? 'filter-btn active' : 'filter-btn'}
                         onClick={() => setActiveFilter('pregnant')}
                     >
-                        Pregnant
+                        {t('sheep.pregnant', language)} ({sheep.filter(s => s.isPregnant).length})
                     </button>
                     <button 
                         className={activeFilter === 'lamb' ? 'filter-btn active' : 'filter-btn'}
                         onClick={() => setActiveFilter('lamb')}
                     >
-                        Lambs
+                        {t('sheep.lambs', language)} ({sheep.filter(s => {
+                            const ageInMonths = (new Date() - new Date(s.birthDate)) / (1000 * 60 * 60 * 24 * 30);
+                            return ageInMonths < 12;
+                        }).length})
                     </button>
                     <button 
                         className={activeFilter === 'adult' ? 'filter-btn active' : 'filter-btn'}
                         onClick={() => setActiveFilter('adult')}
                     >
-                        Adults
+                        {t('sheep.adults', language)} ({sheep.filter(s => {
+                            const ageInMonths = (new Date() - new Date(s.birthDate)) / (1000 * 60 * 60 * 24 * 30);
+                            return ageInMonths >= 12;
+                        }).length})
                     </button>
                 </div>
             </div>
 
             {isLoading ? (
                 <div className="loading-state">
-                    <p>Loading sheep...</p>
+                    <p>{t('sheep.loadingSheep', language)}</p>
                 </div>
             ) : filteredSheep.length === 0 ? (
                 <div className="empty-state">
                     {searchQuery || activeFilter !== 'all' ? (
-                        <p>No sheep found matching your criteria</p>
+                        <p>{t('sheep.noSheepFound', language)}</p>
                     ) : (
                         <>
-                            <p>No sheep in your herd yet</p>
+                            <p>{t('sheep.noSheepYet', language)}</p>
                             <button onClick={handleAddNew} className="btn-primary">
-                                Add Your First Sheep
+                                {t('sheep.addFirstSheep', language)}
                             </button>
                         </>
                     )}
                 </div>
             ) : (
                 <div className="sheep-grid">
-                    {filteredSheep.map(s => (
+                    {filteredSheep.map(s => {
+                        const ageInMonths = (new Date() - new Date(s.birthDate)) / (1000 * 60 * 60 * 24 * 30);
+                        const isLamb = ageInMonths < 12;
+                        
+                        return (
                         <div key={s.id} className="sheep-card">
                             <Link to={`/sheep/${s.id}`} className="sheep-card-link">
                                 <div className="sheep-card-header">
                                     <div className="name-with-badges">
                                         <h3>{s.name}</h3>
-                                        {s.isPregnant && <span className="pregnancy-icon" title="Pregnant">PREG</span>}
+                                        {isLamb && <span className="lamb-badge" title={t('sheep.youngLamb', language)}>LAMB</span>}
+                                        {s.isPregnant && <span className="pregnancy-icon" title={t('sheep.pregnant', language)}>PREG</span>}
                                     </div>
                                     <div className="badges-group">
                                         {s.fertility && (
@@ -230,39 +244,42 @@ export function Sheep() {
                                             </span>
                                         )}
                                         <span className={`health-badge ${s.healthStatus.replace(' ', '-')}`}>
-                                            {s.healthStatus}
+                                            {s.healthStatus === 'healthy' ? t('form.healthy', language) : 
+                                             s.healthStatus === 'needs attention' ? t('form.needsAttention', language) :
+                                             t('form.sick', language)}
                                         </span>
                                     </div>
                                 </div>
                                 <div className="sheep-card-info">
                                     <p>
-                                        <strong>Tag</strong>
+                                        <strong>{t('sheep.tag', language)}</strong>
                                         {s.tagNumber}
                                     </p>
                                     <p>
-                                        <strong>Gender</strong>
-                                        {s.gender === 'male' ? '♂ Male' : '♀ Female'}
+                                        <strong>{t('sheep.gender', language)}</strong>
+                                        {s.gender === 'male' ? `♂ ${t('sheep.male', language)}` : `♀ ${t('sheep.female', language)}`}
                                     </p>
                                     <p>
-                                        <strong>Age</strong>
+                                        <strong>{t('sheep.age', language)}</strong>
                                         {calculateAge(s.birthDate)}
                                     </p>
                                     <p>
-                                        <strong>Breed</strong>
+                                        <strong>{t('sheep.breed', language)}</strong>
                                         {s.breed}
                                     </p>
                                 </div>
                             </Link>
                             <div className="sheep-card-actions">
                                 <button onClick={() => handleEdit(s)} className="btn-edit">
-                                    Edit
+                                    {t('common.edit', language)}
                                 </button>
                                 <button onClick={() => handleDelete(s)} className="btn-delete">
-                                    Delete
+                                    {t('common.delete', language)}
                                 </button>
                             </div>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
         </div>

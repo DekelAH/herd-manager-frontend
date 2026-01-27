@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../utils/translations';
 import { getSheep, calculatePregnancyDuration, isOverdue } from '../services/sheep.service';
 import { breedOptions, fertilityOptions } from '../services/mockData';
 import '../assets/style/SheepForm.css';
 
 export function SheepForm({ sheep, onSave, onCancel }) {
+    const { language } = useLanguage();
     const [formData, setFormData] = useState({
         tagNumber: '',
         name: '',
@@ -87,11 +90,11 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
     return (
         <form onSubmit={handleSubmit} className="sheep-form">
-            <h2>{sheep ? 'Edit Sheep' : 'Add New Sheep'}</h2>
+            <h2>{sheep ? t('form.editSheep', language) : t('form.addNewSheep', language)}</h2>
             
             <div className="form-row">
                 <div className="form-group">
-                    <label htmlFor="tagNumber">Tag Number *</label>
+                    <label htmlFor="tagNumber">{t('form.tagNumber', language)} *</label>
                     <input
                         type="text"
                         id="tagNumber"
@@ -103,7 +106,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="name">Name *</label>
+                    <label htmlFor="name">{t('form.name', language)} *</label>
                     <input
                         type="text"
                         id="name"
@@ -117,7 +120,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
             <div className="form-row">
                 <div className="form-group">
-                    <label htmlFor="gender">Gender *</label>
+                    <label htmlFor="gender">{t('form.gender', language)} *</label>
                     <select
                         id="gender"
                         name="gender"
@@ -125,13 +128,13 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                         onChange={handleChange}
                         required
                     >
-                        <option value="female">Female</option>
-                        <option value="male">Male</option>
+                        <option value="female">{t('sheep.female', language)}</option>
+                        <option value="male">{t('sheep.male', language)}</option>
                     </select>
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="birthDate">Birth Date *</label>
+                    <label htmlFor="birthDate">{t('form.birthDate', language)} *</label>
                     <input
                         type="date"
                         id="birthDate"
@@ -145,14 +148,14 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
             <div className="form-row">
                 <div className="form-group">
-                    <label htmlFor="motherId">Mother</label>
+                    <label htmlFor="motherId">{t('form.mother', language)}</label>
                     <select
                         id="motherId"
                         name="motherId"
                         value={formData.motherId}
                         onChange={handleChange}
                     >
-                        <option value="">-- Unknown --</option>
+                        <option value="">-- {t('common.unknown', language)} --</option>
                         {females.map(s => (
                             <option key={s.id} value={s.id}>
                                 {s.tagNumber} - {s.name}
@@ -162,14 +165,14 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="fatherId">Father</label>
+                    <label htmlFor="fatherId">{t('form.father', language)}</label>
                     <select
                         id="fatherId"
                         name="fatherId"
                         value={formData.fatherId}
                         onChange={handleChange}
                     >
-                        <option value="">-- Unknown --</option>
+                        <option value="">-- {t('common.unknown', language)} --</option>
                         {males.map(s => (
                             <option key={s.id} value={s.id}>
                                 {s.tagNumber} - {s.name}
@@ -181,7 +184,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
             <div className="form-row">
                 <div className="form-group">
-                    <label htmlFor="weight">Weight (kg)</label>
+                    <label htmlFor="weight">{t('form.weight', language)}</label>
                     <input
                         type="number"
                         id="weight"
@@ -194,7 +197,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="breed">Breed *</label>
+                    <label htmlFor="breed">{t('form.breed', language)} *</label>
                     <select
                         id="breed"
                         name="breed"
@@ -202,7 +205,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                         onChange={handleChange}
                         required
                     >
-                        <option value="">-- Select Breed --</option>
+                        <option value="">-- {t('form.selectBreed', language)} --</option>
                         {breedOptions.map(breed => (
                             <option key={breed} value={breed}>{breed}</option>
                         ))}
@@ -212,7 +215,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
             <div className="form-row">
                 <div className="form-group">
-                    <label htmlFor="fertility">Fertility Rating *</label>
+                    <label htmlFor="fertility">{t('form.fertilityRating', language)} *</label>
                     <select
                         id="fertility"
                         name="fertility"
@@ -226,23 +229,23 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                     </select>
                     <small className="field-hint">
                         {formData.gender === 'female' 
-                            ? 'BB = Finest (2.5 lambs/pregnancy), B+ = Good (2.0 lambs), AA = Common (1.2 lambs)'
-                            : 'BB = Finest, B+ = Good, AA = Common'
+                            ? t('form.femaleHint', language)
+                            : t('form.maleHint', language)
                         }
                     </small>
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="healthStatus">Health Status</label>
+                    <label htmlFor="healthStatus">{t('form.healthStatus', language)}</label>
                     <select
                         id="healthStatus"
                         name="healthStatus"
                         value={formData.healthStatus}
                         onChange={handleChange}
                     >
-                        <option value="healthy">Healthy</option>
-                        <option value="needs attention">Needs Attention</option>
-                        <option value="sick">Sick</option>
+                        <option value="healthy">{t('form.healthy', language)}</option>
+                        <option value="needs attention">{t('form.needsAttention', language)}</option>
+                        <option value="sick">{t('form.sick', language)}</option>
                     </select>
                 </div>
             </div>
@@ -257,14 +260,14 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                                 checked={formData.isPregnant}
                                 onChange={handleChange}
                             />
-                            <span>Pregnant</span>
+                            <span>{t('form.pregnant', language)}</span>
                         </label>
                     </div>
 
                     {formData.isPregnant && (
                         <div className="pregnancy-details">
                             <div className="form-group">
-                                <label htmlFor="pregnancyStartDate">Pregnancy Start Date</label>
+                                <label htmlFor="pregnancyStartDate">{t('form.pregnancyStartDate', language)}</label>
                                 <input
                                     type="date"
                                     id="pregnancyStartDate"
@@ -276,13 +279,13 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
                             {pregnancyDuration && (
                                 <div className="pregnancy-info">
-                                    <p><strong>Duration:</strong> {pregnancyDuration.displayText}</p>
-                                    <p><strong>Total Days:</strong> {pregnancyDuration.totalDays}</p>
+                                    <p><strong>{t('sheep.duration', language)}:</strong> {pregnancyDuration.displayText}</p>
+                                    <p><strong>{t('form.totalDays', language)}</strong> {pregnancyDuration.totalDays}</p>
                                     {overdue && (
-                                        <p className="warning-text">WARNING: Overdue - Expected gestation is 147 days</p>
+                                        <p className="warning-text">{t('form.warningOverdue', language)}</p>
                                     )}
                                     {!overdue && pregnancyDuration.totalDays > 100 && (
-                                        <p className="info-text">Due soon - Expected around 147 days</p>
+                                        <p className="info-text">{t('form.dueSoon', language)}</p>
                                     )}
                                 </div>
                             )}
@@ -292,7 +295,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
             )}
 
             <div className="form-group">
-                <label htmlFor="notes">Notes</label>
+                <label htmlFor="notes">{t('sheep.notes', language)}</label>
                 <textarea
                     id="notes"
                     name="notes"
@@ -304,10 +307,10 @@ export function SheepForm({ sheep, onSave, onCancel }) {
 
             <div className="form-actions">
                 <button type="button" onClick={onCancel} className="btn-cancel">
-                    Cancel
+                    {t('common.cancel', language)}
                 </button>
                 <button type="submit" className="btn-save">
-                    {sheep ? 'Update Sheep' : 'Add Sheep'}
+                    {sheep ? t('form.updateSheep', language) : t('form.addSheep', language)}
                 </button>
             </div>
         </form>

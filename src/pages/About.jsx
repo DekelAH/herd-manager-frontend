@@ -1,12 +1,15 @@
+import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../utils/translations';
 import { resetMockData } from '../services/mockData';
 import { showSuccessMsg } from '../services/event-bus.service';
 
 export function About() {
+    const { language } = useLanguage();
     
     function handleResetData() {
-        if (confirm('This will reset all data to the demo defaults. Are you sure?')) {
+        if (confirm(t('about.resetConfirm', language))) {
             resetMockData();
-            showSuccessMsg('Demo data has been reset. Please refresh the page.');
+            showSuccessMsg(t('about.resetSuccess', language));
             setTimeout(() => {
                 window.location.reload();
             }, 1500);
@@ -16,56 +19,54 @@ export function About() {
     return (
         <div className="about-page">
             <div className="about-content">
-                <h1>About Sheeply</h1>
+                <h1>{t('about.title', language)}</h1>
                 
                 <section className="about-section">
-                    <h2>What is Sheeply?</h2>
+                    <h2>{t('about.whatIs', language)}</h2>
                     <p>
-                        Sheeply is a comprehensive herd management application designed specifically 
-                        for sheep farmers and breeders. Our mission is to simplify herd documentation 
-                        and improve breeding decisions through intelligent matching algorithms.
+                        {t('about.description', language)}
                     </p>
                 </section>
 
                 <section className="about-section">
-                    <h2>Key Features</h2>
+                    <h2>{t('about.keyFeatures', language)}</h2>
                     <ul>
-                        <li><strong>Sheep Management:</strong> Track individual sheep with detailed records including tag numbers, birth dates, health status, and more.</li>
-                        <li><strong>Family Trees:</strong> Maintain complete lineage information to understand relationships within your herd.</li>
-                        <li><strong>Intelligent Matching:</strong> Our algorithm prevents inbreeding by identifying compatible breeding pairs while avoiding parent and sibling relationships.</li>
-                        <li><strong>Statistics Dashboard:</strong> Get real-time insights about your herd's health, demographics, and breeding potential.</li>
-                        <li><strong>Mobile Friendly:</strong> Access your data anywhere with our tablet-optimized interface.</li>
+                        <li><strong>{t('about.sheepManagement', language)}</strong> {t('about.sheepManagementDesc', language)}</li>
+                        <li><strong>{t('about.familyTrees', language)}</strong> {t('about.familyTreesDesc', language)}</li>
+                        <li><strong>{t('about.intelligentMatching', language)}</strong> {t('about.intelligentMatchingDesc', language)}</li>
+                        <li><strong>{t('about.statisticsDashboard', language)}</strong> {t('about.statisticsDashboardDesc', language)}</li>
+                        <li><strong>{t('about.mobileFriendly', language)}</strong> {t('about.mobileFriendlyDesc', language)}</li>
                     </ul>
                 </section>
 
                 <section className="about-section">
-                    <h2>Benefits</h2>
+                    <h2>{t('about.benefits', language)}</h2>
                     <ul>
-                        <li>Organized, easy-to-track data replacing complex spreadsheets</li>
-                        <li>Healthier herd through prevention of birth defects</li>
-                        <li>Improved genetics leading to better herd growth</li>
-                        <li>Simple interface designed for non-technical users</li>
-                        <li>Complete breeding history and statistics</li>
+                        <li>{t('about.benefit1', language)}</li>
+                        <li>{t('about.benefit2', language)}</li>
+                        <li>{t('about.benefit3', language)}</li>
+                        <li>{t('about.benefit4', language)}</li>
+                        <li>{t('about.benefit5', language)}</li>
                     </ul>
                 </section>
 
                 <section className="about-section">
-                    <h2>Version</h2>
-                    <p>Sheeply v1.0.0 - Frontend Demo</p>
-                    <p><em>This is a frontend demonstration using mock data. All data is stored locally in your browser.</em></p>
+                    <h2>{t('about.version', language)}</h2>
+                    <p>{t('about.versionNumber', language)}</p>
+                    <p><em>{t('about.versionNote', language)}</em></p>
                 </section>
 
                 <section className="about-section">
-                    <h2>Demo Data</h2>
-                    <p>If you want to reset all data back to the original demo data:</p>
+                    <h2>{t('about.demoData', language)}</h2>
+                    <p>{t('about.resetDescription', language)}</p>
                     <button onClick={handleResetData} className="btn-reset">
-                        Reset to Demo Data
+                        {t('about.resetButton', language)}
                     </button>
                 </section>
 
                 <section className="about-section">
-                    <h2>Contact</h2>
-                    <p>For questions or feedback, please contact us at: <strong>info@sheeply.com</strong></p>
+                    <h2>{t('about.contact', language)}</h2>
+                    <p>{t('about.contactEmail', language)} <strong>info@sheeply.com</strong></p>
                 </section>
             </div>
         </div>

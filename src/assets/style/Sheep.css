@@ -143,8 +143,22 @@
 }
 
 .pregnancy-icon {
-    font-size: 1.3rem;
+    font-size: 0.75rem;
+    background-color: #ffc107;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
     animation: pulse 2s infinite;
+}
+
+.lamb-badge {
+    font-size: 0.75rem;
+    background-color: #4caf50;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
 }
 
 @keyframes pulse {

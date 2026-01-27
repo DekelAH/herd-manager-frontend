@@ -1,5 +1,5 @@
-
 import { Route, HashRouter as Router, Routes, Navigate } from 'react-router-dom'
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
 import { UserMsg } from './components/UserMsg'
 import { AppHeader } from './components/AppHeader'
 import { ProtectedRoute } from './components/ProtectedRoute'
@@ -11,12 +11,12 @@ import { SheepDetails } from './pages/SheepDetails'
 import { Matching } from './pages/Matching'
 import { About } from './pages/About'
 
-function App() {
+function AppContent() {
+  const { language } = useLanguage();
 
   return (
-
     <Router>
-      <section className='main-app'>
+      <section className='main-app' dir={language === 'he' ? 'rtl' : 'ltr'}>
         <Routes>
           {/* Public routes */}
           <Route path="/login" element={<Login />} />
@@ -78,6 +78,14 @@ function App() {
         <UserMsg />
       </section>
     </Router>
+  )
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   )
 }
 

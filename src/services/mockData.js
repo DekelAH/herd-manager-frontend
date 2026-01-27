@@ -16,7 +16,7 @@ export const initialSheepData = [
         isPregnant: false,
         pregnancyStartDate: null,
         healthStatus: 'healthy',
-        notes: 'Strong and healthy, excellent genetics'
+        notes: 'Strong and healthy, excellent genetics. Bought from neighbor Jacob for 800 shekels'
     },
     {
         id: '2',
@@ -30,7 +30,7 @@ export const initialSheepData = [
         breed: 'French Dorset',
         fertility: 'BB',
         healthStatus: 'healthy',
-        notes: 'Excellent breeding ram, superior genetics'
+        notes: 'Main breeding ram. Cost 1200 shekels but worth it - produces strong lambs'
     },
     {
         id: '3',
@@ -46,7 +46,7 @@ export const initialSheepData = [
         isPregnant: true,
         pregnancyStartDate: '2025-10-15',
         healthStatus: 'healthy',
-        notes: 'First generation offspring, currently pregnant'
+        notes: 'First baby from Bella and Max. Due soon - need to watch her closely'
     },
     {
         id: '4',
@@ -60,7 +60,7 @@ export const initialSheepData = [
         breed: 'Romano',
         fertility: 'B+',
         healthStatus: 'healthy',
-        notes: 'Luna\'s twin brother, good genetics'
+        notes: 'Luna\'s twin brother. Strong ram, might sell him next year'
     },
     {
         id: '5',
@@ -76,7 +76,7 @@ export const initialSheepData = [
         isPregnant: false,
         pregnancyStartDate: null,
         healthStatus: 'healthy',
-        notes: 'Imported from neighboring farm'
+        notes: 'Got her from the market last spring. Good ewe'
     },
     {
         id: '6',
@@ -90,7 +90,7 @@ export const initialSheepData = [
         breed: 'Afek',
         fertility: 'BB',
         healthStatus: 'healthy',
-        notes: 'Purchased breeding ram, champion lineage with superior genetics'
+        notes: 'Best ram I ever bought! Expensive but makes quality offspring'
     },
     {
         id: '7',
@@ -106,7 +106,7 @@ export const initialSheepData = [
         isPregnant: false,
         pregnancyStartDate: null,
         healthStatus: 'healthy',
-        notes: 'Young and energetic'
+        notes: 'Young and energetic. First breeding next season'
     },
     {
         id: '8',
@@ -122,7 +122,7 @@ export const initialSheepData = [
         isPregnant: false,
         pregnancyStartDate: null,
         healthStatus: 'needs attention',
-        notes: 'Minor hoof issue, under treatment'
+        notes: 'Limping on right front leg. Called vet - treating with antibiotics. Check daily'
     },
     {
         id: '9',
@@ -136,7 +136,7 @@ export const initialSheepData = [
         breed: 'English Slowfek',
         fertility: 'BB',
         healthStatus: 'healthy',
-        notes: 'Purchased breeding ram with excellent temperament and genetics'
+        notes: 'Calm temperament, good with the flock. Kids can handle him safely'
     },
     {
         id: '10',
@@ -152,7 +152,7 @@ export const initialSheepData = [
         isPregnant: false,
         pregnancyStartDate: null,
         healthStatus: 'healthy',
-        notes: 'Latest addition to the herd'
+        notes: 'Small but healthy. Born late in season'
     },
     {
         id: '11',
@@ -166,7 +166,7 @@ export const initialSheepData = [
         breed: 'Romano',
         fertility: 'BB',
         healthStatus: 'healthy',
-        notes: 'Dark wool coloring, excellent genetics'
+        notes: 'Dark wool - can sell for good price. Beautiful coat'
     },
     {
         id: '12',
@@ -182,7 +182,55 @@ export const initialSheepData = [
         isPregnant: true,
         pregnancyStartDate: '2025-09-01',
         healthStatus: 'healthy',
-        notes: 'Recently purchased, currently pregnant'
+        notes: 'Pregnant! Should lamb in about 2-3 weeks. Watch her closely'
+    },
+    {
+        id: '13',
+        tagNumber: 'SH013',
+        name: 'Tiny',
+        gender: 'female',
+        birthDate: '2025-12-20',
+        motherId: '1',
+        fatherId: '6',
+        weight: 15,
+        breed: 'Assaf',
+        fertility: 'AA',
+        isPregnant: false,
+        pregnancyStartDate: null,
+        healthStatus: 'healthy',
+        notes: 'Just born last month! Cute little lamb, bottle feeding twice daily'
+    },
+    {
+        id: '14',
+        tagNumber: 'SH014',
+        name: 'Jumper',
+        gender: 'male',
+        birthDate: '2025-12-20',
+        motherId: '1',
+        fatherId: '6',
+        weight: 18,
+        breed: 'Assaf',
+        fertility: 'AA',
+        isPregnant: false,
+        pregnancyStartDate: null,
+        healthStatus: 'healthy',
+        notes: 'Tiny\'s twin brother. Always jumping around! Strong and playful'
+    },
+    {
+        id: '15',
+        tagNumber: 'SH015',
+        name: 'Patches',
+        gender: 'female',
+        birthDate: '2024-04-10',
+        motherId: '5',
+        fatherId: '9',
+        weight: 45,
+        breed: 'English Dorset',
+        fertility: 'B+',
+        isPregnant: false,
+        pregnancyStartDate: null,
+        healthStatus: 'needs attention',
+        notes: 'Not eating well last 2 days. Keeping eye on her. Maybe worms?'
     }
 ];
 

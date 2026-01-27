@@ -1,0 +1,224 @@
+/* RTL (Right-to-Left) Support Styles */
+
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .app-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .main-nav {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .user-actions {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .btn-language-toggle {
+    margin-left: 0;
+    margin-right: 1rem;
+}
+
+[dir="rtl"] .page-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .form-row {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .sheep-card-actions {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .form-actions {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .action-buttons {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .quick-actions {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .health-alerts-list {
+    text-align: right;
+}
+
+[dir="rtl"] .recent-list {
+    text-align: right;
+}
+
+[dir="rtl"] .family-members {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .matches-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .filters {
+    flex-direction: row-reverse;
+    flex-wrap: wrap-reverse;
+}
+
+[dir="rtl"] .controls {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .stats-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .fertility-stats {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .breeding-stats {
+    text-align: right;
+}
+
+[dir="rtl"] .breeds-list {
+    text-align: right;
+}
+
+[dir="rtl"] .sheep-info-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .pregnancy-details-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .family-grid {
+    direction: rtl;
+}
+
+/* Text alignment for RTL */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] p {
+    text-align: right;
+}
+
+[dir="rtl"] .page-subtitle {
+    text-align: right;
+}
+
+[dir="rtl"] .section-subtitle {
+    text-align: right;
+}
+
+/* Input and form elements */
+[dir="rtl"] input[type="text"],
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="password"],
+[dir="rtl"] input[type="date"],
+[dir="rtl"] input[type="number"],
+[dir="rtl"] select,
+[dir="rtl"] textarea {
+    text-align: right;
+    direction: rtl;
+}
+
+/* Buttons and links */
+[dir="rtl"] .btn-back {
+    text-align: right;
+}
+
+[dir="rtl"] .auth-footer {
+    text-align: center;
+}
+
+/* Cards and containers */
+[dir="rtl"] .sheep-card {
+    text-align: right;
+}
+
+[dir="rtl"] .match-card {
+    text-align: right;
+}
+
+[dir="rtl"] .stat-card {
+    text-align: right;
+}
+
+[dir="rtl"] .fertility-card {
+    text-align: right;
+}
+
+/* Navigation adjustments */
+[dir="rtl"] .nav-link {
+    text-align: center;
+}
+
+/* List items */
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+    text-align: right;
+    padding-right: 1.5rem;
+    padding-left: 0;
+}
+
+[dir="rtl"] li {
+    text-align: right;
+}
+
+/* Empty state and loading */
+[dir="rtl"] .empty-state,
+[dir="rtl"] .loading-state {
+    text-align: center;
+}
+
+/* About page */
+[dir="rtl"] .about-content {
+    text-align: right;
+}
+
+[dir="rtl"] .about-section {
+    text-align: right;
+}
+
+/* Matching page specific */
+[dir="rtl"] .matching-selector {
+    text-align: right;
+}
+
+[dir="rtl"] .selected-sheep-card {
+    text-align: right;
+}
+
+[dir="rtl"] .match-details {
+    text-align: right;
+}
+
+[dir="rtl"] .match-reasons {
+    flex-direction: row-reverse;
+    flex-wrap: wrap-reverse;
+}
+
+/* Ensure numbers stay LTR */
+[dir="rtl"] .stat-number,
+[dir="rtl"] .fertility-count,
+[dir="rtl"] .breed-count,
+[dir="rtl"] .value {
+    direction: ltr;
+    text-align: left;
+    display: inline-block;
+}
+
+/* Keep percentages and scores LTR */
+[dir="rtl"] .fertility-percent,
+[dir="rtl"] .stat-detail,
+[dir="rtl"] .stat-hint {
+    direction: ltr;
+    text-align: left;
+    display: inline-block;
+}
