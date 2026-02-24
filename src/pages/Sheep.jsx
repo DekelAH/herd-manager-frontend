@@ -43,8 +43,7 @@ export function Sheep() {
         // Apply search
         if (searchQuery) {
             filtered = filtered.filter(s => 
-                s.tagNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                s.name.toLowerCase().includes(searchQuery.toLowerCase())
+                s.tagNumber.toLowerCase().includes(searchQuery.toLowerCase())
             );
         }
 
@@ -102,7 +101,7 @@ export function Sheep() {
     }
 
     async function handleDelete(sheep) {
-        if (!confirm(`${t('sheep.confirmDelete', language)} ${sheep.name}?`)) {
+        if (!confirm(`${t('sheep.confirmDelete', language)} ${sheep.tagNumber}?`)) {
             return;
         }
 
@@ -233,7 +232,7 @@ export function Sheep() {
                             <Link to={`/sheep/${s.id}`} className="sheep-card-link">
                                 <div className="sheep-card-header">
                                     <div className="name-with-badges">
-                                        <h3>{s.name}</h3>
+                                        <h3>{s.tagNumber}</h3>
                                         {isLamb && <span className="lamb-badge" title={t('sheep.youngLamb', language)}>LAMB</span>}
                                         {s.isPregnant && <span className="pregnancy-icon" title={t('sheep.pregnant', language)}>PREG</span>}
                                     </div>

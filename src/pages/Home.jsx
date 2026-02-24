@@ -210,7 +210,7 @@ export function Home() {
             {stats.needsAttentionSheep.map(s => (
               <Link to={`/sheep/${s.id}`} key={s.id} className="health-alert-item">
                 <div className="alert-header">
-                  <span className="alert-name">{s.name}</span>
+                  <span className="alert-name">{s.tagNumber}</span>
                   <span className="alert-tag">#{s.tagNumber}</span>
                 </div>
                 <p className="alert-notes">{s.notes || t('dashboard.noDetails', language)}</p>
@@ -277,7 +277,7 @@ export function Home() {
             {stats.recentSheep.map(s => (
               <Link to={`/sheep/${s.id}`} key={s.id} className="recent-item">
                 <div className="recent-info">
-                  <span className="recent-name">{s.name}</span>
+                  <span className="recent-name">{s.tagNumber}</span>
                   <span className="recent-tag">{s.tagNumber}</span>
                 </div>
                 <span className="recent-age">{calculateAge(s.birthDate)}</span>

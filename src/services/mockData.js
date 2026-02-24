@@ -5,7 +5,6 @@ export const initialSheepData = [
     {
         id: '1',
         tagNumber: 'SH001',
-        name: 'Bella',
         gender: 'female',
         birthDate: '2022-03-15',
         motherId: null,
@@ -21,7 +20,6 @@ export const initialSheepData = [
     {
         id: '2',
         tagNumber: 'SH002',
-        name: 'Max',
         gender: 'male',
         birthDate: '2021-11-20',
         motherId: null,
@@ -35,7 +33,6 @@ export const initialSheepData = [
     {
         id: '3',
         tagNumber: 'SH003',
-        name: 'Luna',
         gender: 'female',
         birthDate: '2023-01-10',
         motherId: '1',
@@ -51,7 +48,6 @@ export const initialSheepData = [
     {
         id: '4',
         tagNumber: 'SH004',
-        name: 'Rocky',
         gender: 'male',
         birthDate: '2023-01-10',
         motherId: '1',
@@ -65,7 +61,6 @@ export const initialSheepData = [
     {
         id: '5',
         tagNumber: 'SH005',
-        name: 'Daisy',
         gender: 'female',
         birthDate: '2022-05-08',
         motherId: null,
@@ -81,7 +76,6 @@ export const initialSheepData = [
     {
         id: '6',
         tagNumber: 'SH006',
-        name: 'Thunder',
         gender: 'male',
         birthDate: '2021-08-12',
         motherId: null,
@@ -95,7 +89,6 @@ export const initialSheepData = [
     {
         id: '7',
         tagNumber: 'SH007',
-        name: 'Willow',
         gender: 'female',
         birthDate: '2023-03-22',
         motherId: '5',
@@ -111,7 +104,6 @@ export const initialSheepData = [
     {
         id: '8',
         tagNumber: 'SH008',
-        name: 'Rosie',
         gender: 'female',
         birthDate: '2022-09-14',
         motherId: null,
@@ -127,7 +119,6 @@ export const initialSheepData = [
     {
         id: '9',
         tagNumber: 'SH009',
-        name: 'Duke',
         gender: 'male',
         birthDate: '2022-04-18',
         motherId: null,
@@ -141,7 +132,6 @@ export const initialSheepData = [
     {
         id: '10',
         tagNumber: 'SH010',
-        name: 'Penny',
         gender: 'female',
         birthDate: '2023-06-05',
         motherId: '8',
@@ -157,7 +147,6 @@ export const initialSheepData = [
     {
         id: '11',
         tagNumber: 'SH011',
-        name: 'Shadow',
         gender: 'male',
         birthDate: '2023-02-28',
         motherId: '5',
@@ -171,7 +160,6 @@ export const initialSheepData = [
     {
         id: '12',
         tagNumber: 'SH012',
-        name: 'Clover',
         gender: 'female',
         birthDate: '2022-12-10',
         motherId: null,
@@ -187,7 +175,6 @@ export const initialSheepData = [
     {
         id: '13',
         tagNumber: 'SH013',
-        name: 'Tiny',
         gender: 'female',
         birthDate: '2025-12-20',
         motherId: '1',
@@ -203,7 +190,6 @@ export const initialSheepData = [
     {
         id: '14',
         tagNumber: 'SH014',
-        name: 'Jumper',
         gender: 'male',
         birthDate: '2025-12-20',
         motherId: '1',
@@ -219,7 +205,6 @@ export const initialSheepData = [
     {
         id: '15',
         tagNumber: 'SH015',
-        name: 'Patches',
         gender: 'female',
         birthDate: '2024-04-10',
         motherId: '5',

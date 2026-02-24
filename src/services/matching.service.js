@@ -119,13 +119,13 @@ function checkCompatibility(sheep1, sheep2, family, allSheep) {
     if (ageInMonths1 < minAge1) {
         isCompatible = false;
         score = 0;
-        reasons.push(`${sheep1.name} ${t('matchingReasons.warningTooYoung', language)}`);
+        reasons.push(`${sheep1.tagNumber} ${t('matchingReasons.warningTooYoung', language)}`);
     }
     
     if (ageInMonths2 < minAge2) {
         isCompatible = false;
         score = 0;
-        reasons.push(`${sheep2.name} ${t('matchingReasons.warningTooYoung', language)}`);
+        reasons.push(`${sheep2.tagNumber} ${t('matchingReasons.warningTooYoung', language)}`);
     }
     
     // Fertility considerations (BB = best, B+ = good, AA = common)
@@ -157,12 +157,12 @@ function checkCompatibility(sheep1, sheep2, family, allSheep) {
     // Health considerations
     if (sheep1.healthStatus !== 'healthy') {
         score -= 15;
-        reasons.push(`${sheep1.name} ${t('matchingReasons.warningHealthAttention', language)}`);
+        reasons.push(`${sheep1.tagNumber} ${t('matchingReasons.warningHealthAttention', language)}`);
     }
     
     if (sheep2.healthStatus !== 'healthy') {
         score -= 15;
-        reasons.push(`${sheep2.name} ${t('matchingReasons.warningHealthAttention', language)}`);
+        reasons.push(`${sheep2.tagNumber} ${t('matchingReasons.warningHealthAttention', language)}`);
     }
     
     // Check if female is pregnant (should be filtered out, but double-check)

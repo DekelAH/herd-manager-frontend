@@ -9,7 +9,6 @@ export function SheepForm({ sheep, onSave, onCancel }) {
     const { language } = useLanguage();
     const [formData, setFormData] = useState({
         tagNumber: '',
-        name: '',
         gender: 'female',
         birthDate: '',
         motherId: '',
@@ -29,7 +28,6 @@ export function SheepForm({ sheep, onSave, onCancel }) {
         if (sheep) {
             setFormData({
                 tagNumber: sheep.tagNumber || '',
-                name: sheep.name || '',
                 gender: sheep.gender || 'female',
                 birthDate: sheep.birthDate || '',
                 motherId: sheep.motherId || '',
@@ -105,17 +103,6 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                     />
                 </div>
 
-                <div className="form-group">
-                    <label htmlFor="name">{t('form.name', language)} *</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
             </div>
 
             <div className="form-row">
@@ -158,7 +145,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                         <option value="">-- {t('common.unknown', language)} --</option>
                         {females.map(s => (
                             <option key={s.id} value={s.id}>
-                                {s.tagNumber} - {s.name}
+                                {s.tagNumber}
                             </option>
                         ))}
                     </select>
@@ -175,7 +162,7 @@ export function SheepForm({ sheep, onSave, onCancel }) {
                         <option value="">-- {t('common.unknown', language)} --</option>
                         {males.map(s => (
                             <option key={s.id} value={s.id}>
-                                {s.tagNumber} - {s.name}
+                                {s.tagNumber}
                             </option>
                         ))}
                     </select>

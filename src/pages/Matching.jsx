@@ -102,7 +102,7 @@ export function Matching() {
                     <option value="">-- {t('matching.chooseSheep', language)} --</option>
                     {sheep.map(s => (
                         <option key={s.id} value={s.id}>
-                            {s.tagNumber} - {s.name} ({s.gender})
+                            {s.tagNumber} ({s.gender})
                         </option>
                     ))}
                 </select>
@@ -110,7 +110,7 @@ export function Matching() {
 
             {selectedSheep && (
                 <div className="selected-sheep-card">
-                    <h3>{t('matching.selected', language)} {selectedSheep.name}</h3>
+                    <h3>{t('matching.selected', language)} {selectedSheep.tagNumber}</h3>
                     <div className="sheep-info">
                         <span><strong>{t('matching.tag', language)}</strong> {selectedSheep.tagNumber}</span>
                         <span><strong>{t('matching.gender', language)}</strong> {selectedSheep.gender}</span>
@@ -139,7 +139,7 @@ export function Matching() {
                         {matches.filter(match => match.isCompatible).map(match => (
                             <div key={match.sheep.id} className={`match-card ${getStatusClass(match)}`}>
                                 <div className="match-header">
-                                    <h4>{match.sheep.name}</h4>
+                                    <h4>{match.sheep.tagNumber}</h4>
                                     <span className="match-badge">{match.recommendation}</span>
                                 </div>
                                 

@@ -30,10 +30,6 @@
     margin-right: 1rem;
 }
 
-[dir="rtl"] .page-header {
-    flex-direction: row-reverse;
-}
-
 [dir="rtl"] .form-row {
     flex-direction: row-reverse;
 }

@@ -32,7 +32,7 @@ export function SheepDetails() {
     }
 
     async function handleDelete() {
-        if (!confirm(`${t('sheep.confirmDelete', language)} ${family.sheep.name}?`)) {
+        if (!confirm(`${t('sheep.confirmDelete', language)} ${family.sheep.tagNumber}?`)) {
             return;
         }
 
@@ -72,8 +72,7 @@ export function SheepDetails() {
             <div className="sheep-main-card">
                 <div className="sheep-header">
                     <div>
-                        <h1>{sheep.name}</h1>
-                        <p className="tag-number">{t('sheep.tag', language)}: {sheep.tagNumber}</p>
+                        <h1>{sheep.tagNumber}</h1>
                     </div>
                     <span className={`health-badge ${sheep.healthStatus.replace(' ', '-')}`}>
                         {sheep.healthStatus === 'healthy' ? t('form.healthy', language) : 
@@ -172,14 +171,12 @@ export function SheepDetails() {
                                 {family.mother && (
                                     <Link to={`/sheep/${family.mother.id}`} className="family-card">
                                         <span className="family-role">{t('sheep.mother', language)}</span>
-                                        <span className="family-name">{family.mother.name}</span>
                                         <span className="family-tag">{family.mother.tagNumber}</span>
                                     </Link>
                                 )}
                                 {family.father && (
                                     <Link to={`/sheep/${family.father.id}`} className="family-card">
                                         <span className="family-role">{t('sheep.father', language)}</span>
-                                        <span className="family-name">{family.father.name}</span>
                                         <span className="family-tag">{family.father.tagNumber}</span>
                                     </Link>
                                 )}
@@ -195,7 +192,6 @@ export function SheepDetails() {
                             <div className="family-members">
                                 {family.siblings.map(s => (
                                     <Link to={`/sheep/${s.id}`} key={s.id} className="family-card">
-                                        <span className="family-name">{s.name}</span>
                                         <span className="family-tag">{s.tagNumber}</span>
                                         <span className="family-gender">{s.gender === 'male' ? '♂' : '♀'}</span>
                                     </Link>
@@ -212,7 +208,6 @@ export function SheepDetails() {
                             <div className="family-members">
                                 {family.offspring.map(s => (
                                     <Link to={`/sheep/${s.id}`} key={s.id} className="family-card">
-                                        <span className="family-name">{s.name}</span>
                                         <span className="family-tag">{s.tagNumber}</span>
                                         <span className="family-gender">{s.gender === 'male' ? '♂' : '♀'}</span>
                                     </Link>
