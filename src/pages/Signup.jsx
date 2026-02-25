@@ -4,6 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { t } from '../utils/translations';
 import { signup } from '../services/auth.service';
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service';
+import logoImg from '../assets/images/logo.png';
 import '../assets/style/Login.css';
 
 export function Signup() {
@@ -60,7 +61,7 @@ export function Signup() {
         <div className="auth-container">
             <div className="auth-card">
                 <div className="auth-header">
-                    <img src="/logo-mobile.svg" alt="Sheeply" className="auth-logo" />
+                    <img src={logoImg} alt="Sheeply" className="auth-logo" />
                     <h1>{t('auth.joinSheeply', language)}</h1>
                     <p>{t('auth.startManaging', language)}</p>
                 </div>

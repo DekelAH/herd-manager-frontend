@@ -6,28 +6,23 @@
 }
 
 [dir="rtl"] .app-header {
-    flex-direction: row-reverse;
+    direction: ltr;
 }
 
-/* Keep logo in LTR (left side) even in RTL mode */
 [dir="rtl"] .logo {
-    flex-direction: row !important;
-    direction: ltr !important;
-    margin-left: 0 !important;
-    margin-right: auto !important;
+    direction: ltr;
 }
 
-[dir="rtl"] .main-nav {
-    flex-direction: row-reverse;
+[dir="rtl"] .nav-link,
+[dir="rtl"] .btn-language-toggle,
+[dir="rtl"] .btn-logout,
+[dir="rtl"] .greeting {
+    direction: rtl;
 }
 
-[dir="rtl"] .user-actions {
-    flex-direction: row-reverse;
-}
 
-[dir="rtl"] .btn-language-toggle {
-    margin-left: 0;
-    margin-right: 1rem;
+[dir="rtl"] .mobile-nav {
+    text-align: right;
 }
 
 [dir="rtl"] .form-row {

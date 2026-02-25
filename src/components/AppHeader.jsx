@@ -1,14 +1,18 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
 import { t } from "../utils/translations";
 import { getCurrentUser, logout } from "../services/auth.service";
 import { showSuccessMsg } from "../services/event-bus.service";
-import { GiSheep } from 'react-icons/gi';
+import logoImg from '../assets/images/logo.png';
 
 export function AppHeader() {
     const navigate = useNavigate();
+    const location = useLocation();
     const user = getCurrentUser();
     const { language, toggleLanguage } = useLanguage();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef(null);
 
     async function handleLogout() {
         await logout();
@@ -16,43 +20,60 @@ export function AppHeader() {
         navigate('/login');
     }
 
+    function closeMenu() {
+        setMenuOpen(false);
+    }
+
+    // Close menu on route change
+    useEffect(() => {
+        closeMenu();
+    }, [location.pathname]);
+
+    // Close menu when clicking outside
+    useEffect(() => {
+        function handleClickOutside(e) {
+            if (menuRef.current && !menuRef.current.contains(e.target)) {
+                closeMenu();
+            }
+        }
+        if (menuOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, [menuOpen]);
+
+    const navLinks = (
+        <>
+            <NavLink to="/statistics" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}>
+                {t('nav.statistics', language)}
+            </NavLink>
+            <NavLink to="/sheep" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}>
+                {t('nav.sheep', language)}
+            </NavLink>
+            <NavLink to="/matching" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}>
+                {t('nav.matching', language)}
+            </NavLink>
+            <NavLink to="/about" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} onClick={closeMenu}>
+                {t('nav.about', language)}
+            </NavLink>
+        </>
+    );
+
     return (
-        <header className="app-header">
+        <header className="app-header" ref={menuRef}>
             <div className="logo">
-                <GiSheep className="logo-icon" />
+                <img src={logoImg} alt="Sheeply" className="logo-icon" />
                 <span className="logo-text">Sheeply</span>
             </div>
-            
-            <nav className="main-nav">
-                <NavLink 
-                    to="/statistics" 
-                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                >
-                    {t('nav.statistics', language)}
-                </NavLink>
-                <NavLink 
-                    to="/sheep" 
-                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                >
-                    {t('nav.sheep', language)}
-                </NavLink>
-                <NavLink 
-                    to="/matching" 
-                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                >
-                    {t('nav.matching', language)}
-                </NavLink>
-                <NavLink 
-                    to="/about" 
-                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-                >
-                    {t('nav.about', language)}
-                </NavLink>
+
+            {/* Desktop nav */}
+            <nav className="main-nav desktop-nav">
+                {navLinks}
             </nav>
-            
+
             <div className="user-actions">
-                <button 
-                    className="btn-language-toggle" 
+                <button
+                    className="btn-language-toggle"
                     onClick={toggleLanguage}
                     title={language === 'he' ? 'Switch to English' : 'עבור לעברית'}
                 >
@@ -64,7 +85,29 @@ export function AppHeader() {
                         <button className="btn-logout" onClick={handleLogout}>{t('nav.logout', language)}</button>
                     </>
                 )}
+                <button
+                    className="btn-hamburger"
+                    onClick={() => setMenuOpen(prev => !prev)}
+                    aria-label="Toggle menu"
+                    aria-expanded={menuOpen}
+                >
+                    <span className={`hamburger-icon ${menuOpen ? 'open' : ''}`}>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
+
+            {/* Mobile dropdown nav */}
+            <nav className={`mobile-nav ${menuOpen ? 'open' : ''}`}>
+                {navLinks}
+                {user && (
+                    <button className="mobile-logout" onClick={() => { handleLogout(); closeMenu(); }}>
+                        {t('nav.logout', language)}
+                    </button>
+                )}
+            </nav>
         </header>
     );
 }
