@@ -1,19 +1,12 @@
 import { useLanguage } from '../contexts/LanguageContext';
 import { t } from '../utils/translations';
-import { resetMockData } from '../services/mockData';
-import { showSuccessMsg } from '../services/event-bus.service';
+
 
 export function About() {
     const { language } = useLanguage();
     
     function handleResetData() {
-        if (confirm(t('about.resetConfirm', language))) {
-            resetMockData();
-            showSuccessMsg(t('about.resetSuccess', language));
-            setTimeout(() => {
-                window.location.reload();
-            }, 1500);
-        }
+        // No-op: mock data no longer used with live backend
     }
     
     return (

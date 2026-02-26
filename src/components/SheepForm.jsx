@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { t } from '../utils/translations';
 import { getSheep, calculatePregnancyDuration, isOverdue } from '../services/sheep.service';
-import { breedOptions, fertilityOptions } from '../services/mockData';
+import { breedOptions, fertilityOptions } from '../services/constants';
 import '../assets/style/SheepForm.css';
 
 export function SheepForm({ sheep, onSave, onCancel }) {
