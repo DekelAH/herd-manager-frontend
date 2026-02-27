@@ -4,8 +4,6 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { t } from "../utils/translations";
 import { getCurrentUser, logout } from "../services/auth.service";
 import { showSuccessMsg } from "../services/event-bus.service";
-import logoImg from '../assets/images/logo.png';
-
 export function AppHeader() {
     const navigate = useNavigate();
     const location = useLocation();
@@ -62,7 +60,7 @@ export function AppHeader() {
     return (
         <header className="app-header" ref={menuRef}>
             <div className="logo">
-                <img src={logoImg} alt="Sheeply" className="logo-icon" />
+                <img src="/logo.png" alt="Sheeply" className="logo-icon" />
                 <span className="logo-text">Sheeply</span>
             </div>
 
